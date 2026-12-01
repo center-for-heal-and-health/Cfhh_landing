@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quelque chose se prépare</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08090d;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Lumière d'ambiance */
+body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #6548ff;
+    filter: blur(180px);
+    opacity: 0.16;
+    border-radius: 50%;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    max-width: 700px;
+    animation: appear 1.2s ease forwards;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #292a35;
+    padding: 9px 16px;
+    border-radius: 30px;
+    color: #aaaab8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 38px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #9c83ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #9c83ff;
+    animation: pulse 1.5s infinite;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 78px);
+    font-weight: 600;
+    letter-spacing: -4px;
+    line-height: 1.08;
+}
+
+h1 span {
+    color: #9b85ff;
+}
+
+.description {
+    margin-top: 25px;
+    color: #888894;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+}
+
+.line {
+    width: 45px;
+    height: 1px;
+    background: #6250b5;
+    margin: 40px auto;
+}
+
+.footer {
+    color: #50505c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 480px) {
+    h1 {
+        letter-spacing: -2px;
+    }
+    .description {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="tag">
+        <span class="dot"></span>
+        En préparation
+    </div>
+
+    <h1>
+        Quelque chose<br>
+        se <span>prépare.</span>
+    </h1>
+
+    <p class="description">
+        Nous travaillons sur quelque chose de spécial.<br>
+        Restez dans les parages, le meilleur arrive.
+    </p>
+
+    <div class="line"></div>
+
+    <div class="footer">
+        Plus d'informations bientôt.
+    </div>
+
+</main>
+
+</body>
+</html>
